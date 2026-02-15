@@ -1,0 +1,28 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: users-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/realestate}
+    username: ${DB_USER:realestate}
+    password: ${DB_PASSWORD:realestate}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KC_ISSUER_URI:http://localhost:8080/realms/realestate}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

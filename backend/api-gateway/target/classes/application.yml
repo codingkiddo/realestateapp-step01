@@ -1,0 +1,29 @@
+server:
+  port: 8081
+
+app:
+  usersServiceUrl: ${USERS_SERVICE_URL:http://localhost:8082}
+
+spring:
+  application:
+    name: api-gateway
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KC_ISSUER_URI:http://localhost:8080/realms/realestate}
+  cloud:
+    gateway:
+      default-filters:
+        - RemoveRequestHeader=Cookie
+      routes:
+        - id: users-service
+          uri: ${app.usersServiceUrl}
+          predicates:
+            - Path=/users/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

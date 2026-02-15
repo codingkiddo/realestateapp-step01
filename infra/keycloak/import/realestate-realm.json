@@ -1,0 +1,88 @@
+{
+  "realm": "realestate",
+  "enabled": true,
+  "displayName": "RealEstateApp",
+  "resetPasswordAllowed": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "OWNER"
+      },
+      {
+        "name": "AGENT"
+      },
+      {
+        "name": "BUYER"
+      },
+      {
+        "name": "ADMIN"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "web",
+      "name": "web",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "protocol": "openid-connect",
+      "redirectUris": [
+        "http://localhost:3000/*"
+      ],
+      "webOrigins": [
+        "*"
+      ]
+    },
+    {
+      "clientId": "mobile",
+      "name": "mobile",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "protocol": "openid-connect",
+      "redirectUris": [
+        "*"
+      ],
+      "webOrigins": [
+        "*"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "buyer1",
+      "enabled": true,
+      "firstName": "Buyer",
+      "lastName": "One",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "buyer1",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "BUYER"
+      ]
+    },
+    {
+      "username": "admin1",
+      "enabled": true,
+      "firstName": "Admin",
+      "lastName": "One",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin1",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ADMIN"
+      ]
+    }
+  ]
+}

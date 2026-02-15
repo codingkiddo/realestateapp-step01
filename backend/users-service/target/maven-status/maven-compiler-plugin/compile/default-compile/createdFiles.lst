@@ -1,0 +1,11 @@
+com/realestateapp/users/api/dto/MeResponse$Profile.class
+com/realestateapp/users/domain/ProfileEntity.class
+com/realestateapp/users/repo/UserRepository.class
+com/realestateapp/users/config/SecurityConfig.class
+com/realestateapp/users/api/dto/MeResponse.class
+com/realestateapp/users/api/dto/ProfileUpdateRequest.class
+com/realestateapp/users/UsersServiceApplication.class
+com/realestateapp/users/api/UsersController.class
+com/realestateapp/users/api/AdminUsersController.class
+com/realestateapp/users/service/UserProvisioningService.class
+com/realestateapp/users/domain/UserEntity.class
